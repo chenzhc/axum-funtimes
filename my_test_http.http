@@ -1,0 +1,3 @@
+########## 
+## GET Index
+GET http://localhost:6000/  HTTP/1.1 

@@ -23,13 +23,12 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
     tracing::info!("listeing on {}", addr);
 
-    let (shutdown, rx) = tokio::sync::oneshot::channel::<()>();
+    let (_shutdown, rx) = tokio::sync::oneshot::channel::<()>();
     axum::serve(listener, app)
         .with_graceful_shutdown(async move {
-          // this future
-          let _ = rx.await;
-          
-          tracing::info!("shutdow the server...");
+            // this future
+            let _ = rx.await;
+            tracing::info!("shutdow the server...");
         })
         .await
         .unwrap();
